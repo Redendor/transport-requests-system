@@ -1,0 +1,23 @@
+# Python / Django
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+db.sqlite3-journal
+
+# Environment & IDE
+.env
+.env.*
+!.env.example
+!.env.production.example
+.vscode/
+.idea/
+.DS_Store
+
+# Media & build artifacts
+backend/media/*
+!backend/media/.gitkeep
+deploy/wheels/
+*.log

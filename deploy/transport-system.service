@@ -1,0 +1,18 @@
+[Unit]
+Description=Transport Requests System (Gunicorn WSGI)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/var/www/transport-system/backend
+EnvironmentFile=/var/www/transport-system/.env
+ExecStart=/var/www/transport-system/venv/bin/gunicorn core.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
